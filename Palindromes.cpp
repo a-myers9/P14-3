@@ -19,7 +19,7 @@ int main(void) {
 		cout << "\"" << str << "\" is ";
 		if (!isPalindrome(str))
 			cout << "not ";
-		cout << "a palindorme." << endl;
+		cout << "a palindrome." << endl;
 
 		cout << "Enter a string (Enter to quit): ";
 		cin.getline(str, 81);
@@ -33,11 +33,11 @@ bool isPalindrome(char* ptr) {
 	if (*ptr == '\0')
 		return true;
 
-	char* left = ptr; // starts on first char
+	char* left = ptr;			// starts on first char
 	char* right = ptr;
-	while (*right != '\0') // to null..
+	while (*right != '\0')		// to null..
 		right++;
-	right--; // then back to last char
+	right--;					// then back to last char
 
 	while (left < right) {
 		while (left < right && !isalpha(*left))
