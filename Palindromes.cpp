@@ -27,4 +27,31 @@ int main(void) {
 	return 0;
 }
 
+// Compares letters only, ignoring case
+// Skips everything else.
+bool isPalindrome(char* ptr) {
+	if (*ptr == '\0')
+		return true;
+
+	char* left = ptr; // starts on first char
+	char* right = ptr;
+	while (*right != '\0') // to null..
+		right++;
+	right--; // then back to last char
+
+	while (left < right) {
+		while (left < right && !isalpha(*left))
+			left++;
+		while (left < right && !isalpha(*right))
+			right--;
+		if (left < right) {
+			if (tolower(*left) != tolower(*right))
+				return false;
+			left++;
+			right--;
+		}
+	}
+	return true;
+}
+
 
